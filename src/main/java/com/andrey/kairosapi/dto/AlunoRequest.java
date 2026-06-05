@@ -1,5 +1,6 @@
 package com.andrey.kairosapi.dto;
 
+// DTO para encapsulamento e tratamento dos dados
 public class AlunoRequest {
 
     private String nome;

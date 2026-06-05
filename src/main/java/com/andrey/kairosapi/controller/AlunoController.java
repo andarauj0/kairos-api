@@ -23,7 +23,7 @@ public class AlunoController {
 
         return service.calcularMedia(aluno); // Execa lógica e retorna
     }
-    @GetMapping("/datahora")
+    @GetMapping("/datahora") // Endpoint Data/Hora
     public LocalDateTime obterDataHora() {
         return LocalDateTime.now();
     }
