@@ -3,12 +3,11 @@ package com.andrey.kairosapi.controller;
 
 import com.andrey.kairosapi.dto.AlunoRequest;
 import com.andrey.kairosapi.service.AlunoService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-@RestController
+import java.time.LocalDateTime;
+
+@RestController //Recebe e devolve requisições, apenas.
 @RequestMapping("/alunos")
 public class AlunoController {
 
@@ -20,8 +19,12 @@ public class AlunoController {
 
     @PostMapping("/media")
     public String calcularMedia(
-            @RequestBody AlunoRequest aluno) {
+            @RequestBody AlunoRequest aluno) { // Converte o json p objeto
 
-        return service.calcularMedia(aluno);
+        return service.calcularMedia(aluno); // Execa lógica e retorna
+    }
+    @GetMapping("/datahora")
+    public LocalDateTime obterDataHora() {
+        return LocalDateTime.now();
     }
 }
