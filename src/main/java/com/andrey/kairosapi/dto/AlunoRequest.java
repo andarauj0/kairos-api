@@ -5,7 +5,7 @@ public class AlunoRequest {
 
     private String nome;
     private Double nota1;
-    private double nota2;
+    private Double nota2;
 
 
     //Get-Set Nome
