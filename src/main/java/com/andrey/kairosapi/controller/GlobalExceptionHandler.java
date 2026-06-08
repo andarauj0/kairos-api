@@ -12,6 +12,6 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .badRequest()
-                .body("Formato de nota inválido. Utilize apenas números e ponto para valores decimais.");
+                .body("Valor inválido. Utilize apenas números e ponto para valores decimais.");
     }
 }
