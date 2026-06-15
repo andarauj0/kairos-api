@@ -3,12 +3,13 @@ package com.andrey.kairosapi.controller;
 
 import com.andrey.kairosapi.dto.AlunoRequest;
 import com.andrey.kairosapi.dto.MediaResponse;
+import com.andrey.kairosapi.entity.Aluno;
 import com.andrey.kairosapi.service.AlunoService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
+import java.util.List;
 
 @RestController //Recebe e devolve requisições, apenas.
 @RequestMapping("/alunos")
@@ -26,8 +27,8 @@ public class AlunoController {
 
         return ResponseEntity.ok(service.calcularMedia(aluno)); // Execa lógica e retorna
     }
-    @GetMapping("/datahora") // Endpoint Data/Hora
-    public LocalDateTime obterDataHora() {
-        return LocalDateTime.now();
+    @GetMapping("/sala") // Endpoint Data/Hora
+    public List<Aluno> listarSala() {
+        return service.listarAlunos();
     }
 }
