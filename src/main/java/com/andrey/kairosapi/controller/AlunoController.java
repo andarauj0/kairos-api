@@ -2,7 +2,10 @@ package com.andrey.kairosapi.controller;
 
 
 import com.andrey.kairosapi.dto.AlunoRequest;
+import com.andrey.kairosapi.dto.MediaResponse;
 import com.andrey.kairosapi.service.AlunoService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -18,10 +21,10 @@ public class AlunoController {
     }
 
     @PostMapping("/media")
-    public String calcularMedia(
-            @RequestBody AlunoRequest aluno) { // Converte o json p objeto
+    public ResponseEntity<MediaResponse> calcularMedia(
+         @Valid @RequestBody AlunoRequest aluno) { // Converte o json para objeto
 
-        return service.calcularMedia(aluno); // Execa lógica e retorna
+        return ResponseEntity.ok(service.calcularMedia(aluno)); // Execa lógica e retorna
     }
     @GetMapping("/datahora") // Endpoint Data/Hora
     public LocalDateTime obterDataHora() {
